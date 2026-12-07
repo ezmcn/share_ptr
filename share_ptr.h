@@ -32,7 +32,7 @@ namespace reference
                 enum ASIGN : unsigned char
                 {
                     Asign = 'A',
-                    Continue = 'B',
+                    Content = 'B',
                     Current = 'C',
                     Free = 'F'
                 };
@@ -211,6 +211,7 @@ namespace reference
     public:
         share_ptr() {};
         share_ptr(const share_ptr &);
+        share_ptr(const share_ptr &&);
         share_ptr(nullptr_t);
         ~share_ptr();
         share_ptr &operator=(const share_ptr &) noexcept;
@@ -232,6 +233,11 @@ namespace reference
     inline share_ptr<T>::share_ptr(const share_ptr &ptr)
     {
         this->operator=(ptr);
+    }
+    template <typename T>
+    inline share_ptr<T>::share_ptr(const share_ptr &&ptr)
+    {
+        this->operator=(std::move(ptr));
     }
     template <typename T>
     inline share_ptr<T>::share_ptr(nullptr_t)
