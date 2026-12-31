@@ -16,7 +16,7 @@
 #### 使用说明
 
 1.  c++源文件包含"share_ptr.h"头文件：#include "share_ptr.h"。
-2.  c++源代码使用std::share_ptr创建和管理数据对象，创建函数是std::make_share。使用std::gc::scan函数，调用内存垃圾回收功能。
+2.  c++源代码使用std::share_ptr管理数据对象，使用函数std::make_share创建数据对象，直接使用new创建含std::share_ptr类型成员变量的数据对象会抛出异常。使用std::gc::scan函数，调用内存垃圾回收功能。
 3.  编译命令需带-lshare_ptr参数。
 
 #### 参与贡献
